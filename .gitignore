@@ -14,3 +14,4 @@ src/roomba/test/test_flake8.py
 src/roomba/test/test_mypy.py
 src/roomba/test/test_pep257.py
 src/roomba/test/test_xmllint.py
+docs/slam_results/data/scans.pkl

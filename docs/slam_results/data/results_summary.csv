@@ -1,0 +1,6 @@
+method,ate_rmse_m,ate_final_m,heading_rmse_deg,rpe_cm_per_s,map_precision,map_completeness,ms_per_scan
+Wheel odometry only,3.28,7.27,64.6,0.3,-,-,-
+Scan-to-scan ICP,0.76,0.18,11.3,4.1,-,-,-
+SLAM, no deskew,0.14,0.39,2.7,2.1,46,51,70
+SLAM, no odometry,0.07,0.07,1.5,2.5,79,83,69
+SLAM (full),0.03,0.03,1.0,1.8,84,86,70

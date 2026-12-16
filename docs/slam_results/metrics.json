@@ -1,0 +1,90 @@
+{
+  "odometry": {
+    "ate_rmse_m": 3.277473550514078,
+    "ate_max_m": 7.269146051297512,
+    "ate_final_m": 7.269146051297512,
+    "yaw_rmse_deg": 64.6002644888278,
+    "yaw_final_deg": 117.78185582531943,
+    "rpe_trans_rmse_cm_per_s": 0.32590618599864024,
+    "rpe_rot_rmse_deg_per_s": 1.5637347787452465
+  },
+  "icp": {
+    "ate_rmse_m": 0.7572163280412035,
+    "ate_max_m": 1.4944915906968437,
+    "ate_final_m": 0.18100847558470312,
+    "yaw_rmse_deg": 11.31897490059223,
+    "yaw_final_deg": 5.1189664059103475,
+    "rpe_trans_rmse_cm_per_s": 4.1449564114720685,
+    "rpe_rot_rmse_deg_per_s": 1.618940572785144
+  },
+  "slam_no_deskew": {
+    "ate_rmse_m": 0.13881109391079355,
+    "ate_max_m": 0.3871259131437864,
+    "ate_final_m": 0.3871259131437864,
+    "yaw_rmse_deg": 2.673285638917855,
+    "yaw_final_deg": 3.9681441746784007,
+    "rpe_trans_rmse_cm_per_s": 2.120262542156431,
+    "rpe_rot_rmse_deg_per_s": 1.7550373639476167,
+    "map": {
+      "occupied_cells": 2820,
+      "accuracy_mean_cm": 13.202851201655996,
+      "accuracy_median_cm": 11.500000000000643,
+      "accuracy_p95_cm": 32.50000000000011,
+      "precision": 0.4624113475177305,
+      "completeness": 0.5145631067961165
+    },
+    "ms_per_scan_mean": 70.02705440232488,
+    "ms_per_scan_p95": 83.0128389998208
+  },
+  "slam_no_odom": {
+    "ate_rmse_m": 0.06635260198931937,
+    "ate_max_m": 0.13541677140654618,
+    "ate_final_m": 0.07235742320278249,
+    "yaw_rmse_deg": 1.5035189331028094,
+    "yaw_final_deg": 0.10849945139758914,
+    "rpe_trans_rmse_cm_per_s": 2.5489554363553752,
+    "rpe_rot_rmse_deg_per_s": 1.9323743035839263,
+    "map": {
+      "occupied_cells": 2549,
+      "accuracy_mean_cm": 6.755986468286837,
+      "accuracy_median_cm": 6.500000000000661,
+      "accuracy_p95_cm": 17.499999999999982,
+      "precision": 0.7936445664966654,
+      "completeness": 0.8335644937586685
+    },
+    "ms_per_scan_mean": 69.20646198101451,
+    "ms_per_scan_p95": 83.07846219995552
+  },
+  "slam": {
+    "ate_rmse_m": 0.032277105199980595,
+    "ate_max_m": 0.1168902076715337,
+    "ate_final_m": 0.0290696960936237,
+    "yaw_rmse_deg": 1.0109064891907067,
+    "yaw_final_deg": 0.03185582532142666,
+    "rpe_trans_rmse_cm_per_s": 1.7767315218260133,
+    "rpe_rot_rmse_deg_per_s": 1.3797523745821227,
+    "map": {
+      "occupied_cells": 2355,
+      "accuracy_mean_cm": 5.397042827870624,
+      "accuracy_median_cm": 2.5000000000000355,
+      "accuracy_p95_cm": 16.500000000000625,
+      "precision": 0.8441613588110404,
+      "completeness": 0.863384188626907
+    },
+    "ms_per_scan_mean": 69.97990355542248,
+    "ms_per_scan_p95": 82.93928520015469
+  },
+  "parser": {
+    "packets_sent": 61291,
+    "packets_ok": 61094,
+    "packets_bad_crc": 191,
+    "packets_corrupted_injected": 197,
+    "scans": 1633
+  },
+  "sim": {
+    "duration_s": 163.44,
+    "scans": 1633,
+    "path_length_m": 43.720786304915926,
+    "min_clearance_m": 0.3521355523339186
+  }
+}

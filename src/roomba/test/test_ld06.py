@@ -69,3 +69,27 @@ def test_assembler_keeps_every_point_of_a_turn():
     near_front = [r for i, r in enumerate(scan.ranges)
                   if abs(scan.angle_min + i * scan.angle_increment) < math.radians(2)]
     assert near_front and all(1.9 < r < 2.1 for r in near_front)
+
+
+def test_lost_packet_leaves_gap_without_shifting_angles():
+    sim = SimulatedSource()
+    parser, asm = ld06.PacketParser(), ld06.ScanAssembler()
+    scans = []
+    for n in range(3 * 38):
+        if n == 50:  # drop one packet in the middle of the second turn
+            continue
+        start = (n * 9.6) % 360
+        raw = ld06.build_packet(3600, start, start + 8.8,
+                                [(sim._distance_mm(start + i * 0.8), 200) for i in range(12)])
+        for pkt in parser.feed(raw):
+            s = asm.add(pkt)
+            if s:
+                scans.append(s)
+    scan = scans[0]  # the turn that lost a packet
+    assert len(scan.ranges) == ld06.SCAN_BINS
+    assert math.isclose(scan.angle_increment, math.radians(0.8))
+    gap = [i for i, r in enumerate(scan.ranges) if math.isinf(r)]
+    assert 10 <= len(gap) <= 14  # one packet = 12 points
+    assert gap == list(range(gap[0], gap[0] + len(gap)))  # one contiguous hole
+    front = [r for i, r in enumerate(scan.ranges) if i in (0, 1, 448, 449)]
+    assert all(1.9 < r < 2.1 for r in front)  # angles still correct

@@ -26,6 +26,9 @@ POINT_RATE = 4500  # points per second at the default 10 Hz spin
 
 RANGE_MIN_M = 0.02
 RANGE_MAX_M = 12.0
+SCAN_BINS = 450  # fixed slots per turn, 0.8 deg each
+BIN_DEG = 360.0 / SCAN_BINS
+MIN_FILLED = 0.5  # publish only if this fraction of bins got a point
 
 _FORMAT = '<BBHH' + 'HB' * POINTS_PER_PACKET + 'HHB'
 assert struct.calcsize(_FORMAT) == PACKET_SIZE
@@ -172,21 +175,24 @@ class ScanAssembler:
         self._points = []
 
     def _finish(self):
-        # sensor angles grow clockwise, ROS wants counter-clockwise
-        pts = sorted((((360.0 - p.angle) % 360.0, p) for p in self._points),
-                     key=lambda t: t[0])
-        if len(pts) < 2:
+        # Put every point into a fixed grid of SCAN_BINS slots, so index i
+        # always means angle i * 360 / SCAN_BINS, even if packets were lost.
+        ranges = [math.inf] * SCAN_BINS
+        inten = [0.0] * SCAN_BINS
+        hit = [False] * SCAN_BINS  # bin got any point at all
+        for p in self._points:
+            # sensor angles grow clockwise, ROS wants counter-clockwise
+            ccw = (360.0 - p.angle) % 360.0
+            i = round(ccw / BIN_DEG) % SCAN_BINS
+            hit[i] = True
+            if RANGE_MIN_M <= p.distance_m <= RANGE_MAX_M and p.distance_m < ranges[i]:
+                ranges[i] = p.distance_m  # closest point wins
+                inten[i] = float(p.intensity)
+        if sum(hit) < SCAN_BINS * MIN_FILLED:
             return None
-        ranges, inten, valid = [], [], 0
-        for _, p in pts:
-            if RANGE_MIN_M <= p.distance_m <= RANGE_MAX_M:
-                ranges.append(p.distance_m)
-                valid += 1
-            else:
-                ranges.append(math.inf)
-            inten.append(float(p.intensity))
-        lo, hi = math.radians(pts[0][0]), math.radians(pts[-1][0])
-        return Scan(ranges, inten, lo, hi, (hi - lo) / (len(pts) - 1), count=valid)
+        valid = sum(1 for r in ranges if r != math.inf)
+        step = math.radians(BIN_DEG)
+        return Scan(ranges, inten, 0.0, step * (SCAN_BINS - 1), step, count=valid)
 
     def add(self, pkt):
         """Add a packet. Returns a finished Scan when a turn completes.

@@ -1,6 +1,6 @@
 # Roomba OI
 
-`roomba.py` has a `Roomba` class for the Roomba 600 Open Interface. You call a method
+`roomba_control.py` has a `Roomba` class for the Roomba 600 Open Interface. You call a method
 and it does the serial bytes for you. It has no ROS in it.
 
 Code based on: https://cdn.hackaday.io/files/1835247851890816/2021-04-13_iRobot_Roomba_600_Open_Interface_Spec-3.pdf
@@ -24,7 +24,7 @@ Use `r.open(wait=False)` to skip the wait.
 
 ```python
 import time
-from roomba.oi.roomba import Roomba
+from roomba.oi.roomba_control import Roomba
 
 r = Roomba('/dev/ttyUSB0')
 r.open()                    # waits until you press Clean and it wakes up
@@ -80,9 +80,9 @@ Press the **Clean** button on the Roomba when it prints `Waiting for Roomba... p
 - **`drive_direct` duration:** `0` (default) sends the command and returns, so the wheels keep going until the next drive command. A value above 0 blocks for that many seconds, then stops.
 - **Speeds** are in mm/s, from -500 to 500. Values outside the range are clamped.
 - **`drive` radius** is in mm. You can also pass `STRAIGHT`, `TURN_CW` or `TURN_CCW`
-  (import them from `roomba.oi.roomba`).
+  (import them from `roomba.oi.roomba_control`).
 - **Safe vs Full:** call `safe()` before driving. `full()` turns off the cliff and wheel-drop stops.
-- **Sensor names** are the keys of `SENSORS` in `roomba.py`, for example `voltage`, `current`,
+- **Sensor names** are the keys of `SENSORS` in `roomba_control.py`, for example `voltage`, `current`,
   `battery_charge`, `wall`, `cliff_left`, `oi_mode`, `left_encoder`.
 
 ## LEDs and display

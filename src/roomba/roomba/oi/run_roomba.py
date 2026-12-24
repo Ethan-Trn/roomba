@@ -1,5 +1,5 @@
 import time
-from roomba.src.roomba.roomba.oi.roomba_control import Roomba
+from roomba.oi.roomba_control import Roomba
 
 r = Roomba('/dev/ttyUSB0')
 r.open()                    # waits until you press Clean and it wakes up

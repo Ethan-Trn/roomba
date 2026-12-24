@@ -10,7 +10,7 @@ ROS 2 (distro `lyrical`) colcon workspace. Package: `src/roomba` (ament_python).
 
 ## Roomba OI
 
-- `roomba/oi/roomba.py`: `Roomba` class, one method per Open Interface command (serial inside). Tests: `src/roomba/test/test_roomba.py`.
+- `roomba/oi/roomba_control.py`: `Roomba` class, one method per Open Interface command (serial inside). Tests: `src/roomba/test/test_roomba.py`.
 
 ## LD06 lidar
 

@@ -1,4 +1,4 @@
-from roomba.oi.roomba import Roomba, STRAIGHT, TURN_CW
+from roomba.oi.roomba_control import Roomba, STRAIGHT, TURN_CW
 
 
 class Fake:

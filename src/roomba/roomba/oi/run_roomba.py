@@ -7,7 +7,7 @@ print(r.sensor('cliff_left'))  # mV
 print(r.bumpers())          # {'bump_right': False, ...}
 r.full()                    # Safe mode: you can drive, it stops at cliffs
 
-r.drive_direct(-200, -200, duration=5)   # drive backwards 5 s (blocking), then stop
+r.drive_direct(200, 200, duration=5)   # drive forward 5 s (blocking), then stop
 r.drive_direct(-200, -200, duration=5) 
 r.leds(debris=True)                 # debris LED on
 r.leds(spot=True, dock=True)        # spot and dock LEDs on

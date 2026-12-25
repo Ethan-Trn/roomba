@@ -11,7 +11,7 @@ device = sys.argv[1] if len(sys.argv) > 1 else "default"
 #Set Up The Roomba
 r = Roomba('/dev/ttyUSB0')
 r.open()                  
-
+r.full()                    # Safe mode: you can drive, it stops at cliffs
 # The model folder lives in the home directory
 model = vosk.Model(str(Path.home() / "vosk-model-small-en-us-0.15"))
 rec = vosk.KaldiRecognizer(model, 16000)

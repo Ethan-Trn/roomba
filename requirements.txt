@@ -1,0 +1,4 @@
+# pip packages. ROS packages (rclpy, sensor_msgs, std_msgs) come from the ROS install, not pip.
+pyserial  # lidar and Roomba serial (apt: python3-serial)
+vosk      # speech to text
+PyAudio   # microphone input (first: sudo apt install portaudio19-dev python3-dev)

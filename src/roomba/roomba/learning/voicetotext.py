@@ -20,8 +20,8 @@ mic = subprocess.Popen(
 
 print('Listening. Say "terminate" to stop.')
 try:
-    while data := mic.stdout.read(8000):  # a quarter second of audio
-        if rec.AcceptWaveform(data):  # true when a phrase has ended
+    while data := mic.stdout.read(8000): 
+        if rec.AcceptWaveform(data):
             text = json.loads(rec.Result())["text"]
             print(text)
             if "terminate" in text:

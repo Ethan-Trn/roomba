@@ -1,7 +1,7 @@
 """Play the Feliz Navidad chorus hook on the Roomba's speaker."""
 import time
 
-from roomba.oi.roomba_control import Roomba
+from roomba_control import Roomba
 
 # MIDI note numbers
 G, A, B, CS, D, E = 67, 69, 71, 73, 74, 76

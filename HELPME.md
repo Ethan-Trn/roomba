@@ -60,11 +60,19 @@ main() -> Talker() -> super().__init__('talker')
 | `setup.py`, `package.xml` | tell ROS the `lidar` command exists and what it needs installed |
 | `CLAUDE.md` | notes on project layout and Pi setup |
 
+
+
+## How to Do Virtual Enviroment
 ```
+python3 -m venv --system-site-packages ~/venvs/roomba
+source ~/venvs/roomba/bin/activate
+source /opt/ros/<distro>/setup.bash
+
+
 sources.py -> ld06.py -> lidar_node.py -> laptop (RViz)
 (get bytes)   (decode)   (send to ROS)    (draw it)
-```
 
+```
 ## Run the lidar
 
 ```bash

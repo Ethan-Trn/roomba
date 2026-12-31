@@ -1,7 +1,7 @@
 """Play We Wish You a Merry Christmas on the Roomba's speaker."""
 import time
 
-from roomba_control import Roomba
+from roomba.oi.roomba_control import Roomba
 
 # MIDI note numbers
 D, E, FS, G, A, B, C, HIGH_D = 62, 64, 66, 67, 69, 71, 72, 74

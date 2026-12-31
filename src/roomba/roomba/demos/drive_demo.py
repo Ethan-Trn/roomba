@@ -5,7 +5,7 @@ r = Roomba('/dev/ttyUSB0')
 r.open()                    # waits until you press Clean and it wakes up
 print(r.sensor('cliff_left'))  # mV
 print(r.bumpers())          # {'bump_right': False, ...}
-r.full()                    # Safe mode: you can drive, it stops at cliffs
+r.full()                    # Full mode: cliff and wheel-drop stops are off
 
 r.drive_direct(200, 200, duration=5)   # drive forward 5 s (blocking), then stop
 r.drive_direct(-200, -200, duration=5) 

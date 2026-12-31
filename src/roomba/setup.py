@@ -11,7 +11,6 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
     ],
-    package_data={'': ['py.typed']},
     install_requires=['setuptools', 'pyserial'],
     zip_safe=True,
     maintainer='Ethan',
@@ -25,8 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'laptop = roomba.topic:main',
-            'pi = roomba.sub:main',
+            'laptop = roomba.learning.talker:main',
+            'pi = roomba.learning.listener:main',
             'lidar = roomba.lidar.lidar_node:main',
         ],
     },

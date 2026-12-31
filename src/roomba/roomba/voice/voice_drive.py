@@ -5,13 +5,13 @@ from pathlib import Path
 from roomba.oi.roomba_control import Roomba
 import vosk
 
-# Mic to record from. On the Pi: python3 voicetotext.py plughw:CARD=WEBCAM
+# Mic to record from. On the Pi: python3 voice_drive.py plughw:CARD=WEBCAM
 device = sys.argv[1] if len(sys.argv) > 1 else "default"
 
 #Set Up The Roomba
 r = Roomba('/dev/ttyUSB0')
 r.open()                  
-r.full()                    # Safe mode: you can drive, it stops at cliffs
+r.full()                    # Full mode: cliff and wheel-drop stops are off
 # The model folder lives in the home directory
 model = vosk.Model(str(Path.home() / "vosk-model-small-en-us-0.15"))
 rec = vosk.KaldiRecognizer(model, 16000)

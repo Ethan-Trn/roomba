@@ -1,6 +1,6 @@
 """ROS 2 node: read an LD06 from a source and publish sensor_msgs/LaserScan.
 
-Runs on the Pi. The laptop only subscribes (RViz). Same domain id as topic.py / sub.py.
+Runs on the Pi. The laptop only subscribes (RViz). Same domain id as talker.py / listener.py.
 """
 import time
 

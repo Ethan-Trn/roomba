@@ -12,8 +12,8 @@ source install/setup.bash              # teach this terminal about my package li
 Then, in two terminals (each needs both `source` lines):
 
 ```bash
-ros2 run roomba laptop    # terminal 1: publisher (topic.py)
-ros2 run roomba pi        # terminal 2: subscriber (sub.py)
+ros2 run roomba laptop    # terminal 1: publisher (learning/talker.py)
+ros2 run roomba pi        # terminal 2: subscriber (learning/listener.py)
 ```
 
 Terminal 2 should print `i see message 0`, `1`, `2`, ...
@@ -49,6 +49,21 @@ main() -> Talker() -> super().__init__('talker')
 - code change not showing up -> rebuild with `colcon build` (or use `colcon build --symlink-install` once so Python edits apply without rebuilding)
 - `colcon build` says no packages -> you're not in the workspace root
 
+## Where things are
+
+| Folder | What's in it |
+|---|---|
+| `src/roomba/roomba/oi/` | Roomba driver (see `docs/IO.md`) |
+| `src/roomba/roomba/lidar/` | LD06 lidar |
+| `src/roomba/roomba/voice/` | speech to text, voice driving |
+| `src/roomba/roomba/songs/` | songs for the Roomba speaker |
+| `src/roomba/roomba/demos/` | drive demo |
+| `src/roomba/roomba/learning/` | talker and listener practice nodes |
+| `tools/` | `pi_check.py`, a Pi + CP2102 loopback check |
+
+Run a script from the workspace root, for example:
+`PYTHONPATH=src/roomba python3 src/roomba/roomba/songs/feliz_navidad.py`
+
 ## The lidar code (what each file does)
 
 | File | What it does |
@@ -58,7 +73,6 @@ main() -> Talker() -> super().__init__('talker')
 | `lidar_node.py` | the program you run on the Pi. Takes bytes from `sources.py`, passes them through `ld06.py`, publishes each finished circle as `/scan` |
 | `test/test_ld06.py` | checks `ld06.py` works without needing the sensor |
 | `setup.py`, `package.xml` | tell ROS the `lidar` command exists and what it needs installed |
-| `CLAUDE.md` | notes on project layout and Pi setup |
 
 
 
@@ -67,6 +81,10 @@ main() -> Talker() -> super().__init__('talker')
 python3 -m venv --system-site-packages ~/venvs/roomba
 source ~/venvs/roomba/bin/activate
 source /opt/ros/<distro>/setup.bash
+
+git pull
+source ~/venvs/roomba/bin/activate
+PYTHONPATH=src/roomba python3 src/roomba/roomba/voice/voice_drive.py plughw:CARD=WEBCAM
 
 
 sources.py -> ld06.py -> lidar_node.py -> laptop (RViz)
@@ -137,4 +155,4 @@ lidar --packets--> Pi (parser, assembler) --LaserScan--> laptop (RViz)
 |---|---|
 | `_alert` | timer callback, runs every 5 ms. Reads bytes, finds packets, adds them to the turn, publishes when a turn is done |
 | `_publish` | fills in a `LaserScan` message and sends it on `/scan` |
-| `_update` | prints the status line every 5 seconds (debugging only) |
+| `_summary` | prints the status line every 5 seconds (debugging only) |

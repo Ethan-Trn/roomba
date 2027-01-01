@@ -32,6 +32,7 @@ class Roomba:
         self.port, self.baud = port, baud
         self.s = serial_port   # pass a fake in tests
 
+    
     #connection
     def open(self, wait=True):
         if self.s is None:

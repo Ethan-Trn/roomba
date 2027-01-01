@@ -8,8 +8,7 @@ import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import LaserScan
 
-from roomba.lidar.ld06 import PacketParser, ScanAssembler
-from roomba.lidar.sources import SimulatedSource, UartSource, UsbSource
+from roomba.lidar.ld06 import PacketParser, ScanAssembler, UartSource, UsbSource
 
 DOMAIN_ID = 67  # must match the laptop
 SOURCES = {'uart': UartSource, 'usb': UsbSource}
@@ -22,19 +21,16 @@ class LidarNode(Node):
     def __init__(self):
         super().__init__('ld06')
         #the reason why they do declare_parameter is so that way 
-        self.declare_parameter('source', 'uart')  # uart | usb | sim
+        self.declare_parameter('source', 'uart')  # uart | usb
         self.declare_parameter('port', '')        # for the port later on when we connect this to a usb
         self.declare_parameter('body_frame', 'lidar') #naming the body frame
         self.declare_parameter('topic', 'scan') #name of the publisher
 
         kind = self.get_parameter('source').value
         port = self.get_parameter('port').value
-        if kind == 'sim':
-            self.source = SimulatedSource()
-        elif kind in SOURCES:
-            self.source = SOURCES[kind](port or None)
-        else:
-            raise ValueError(f"source must be uart, usb or sim, got '{kind}'")
+        if kind not in SOURCES:
+            raise ValueError(f"source must be uart or usb, got '{kind}'")
+        self.source = SOURCES[kind](port or None)
         self.source.open()
         self.get_logger().info(f'lidar source: {kind}')
 

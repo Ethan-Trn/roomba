@@ -1,6 +1,6 @@
 """LD06 lidar protocol: bytes in, packets and scans out.
 
-Pure Python. No ROS and no serial port in here, so it can be tested anywhere.
+No ROS in here. The serial sources at the top use gbyte, which needs pyserial.
 
 Packet layout (47 bytes, little-endian):
     0      header     0x54
@@ -17,6 +17,7 @@ Angles from the sensor grow clockwise, with 0 at the front of the sensor.
 import math
 import struct
 from dataclasses import dataclass, field
+from roomba.serial.gbyte import SerialSource
 
 HEADER = 0x54
 VER_LEN = 0x2C
@@ -29,6 +30,26 @@ RANGE_MAX_M = 12.0
 SCAN_BINS = 450  # fixed slots per turn, 0.8 deg each
 BIN_DEG = 360.0 / SCAN_BINS
 MIN_FILLED = 0.5  # publish only if this fraction of bins got a point
+
+
+class LidarSource(SerialSource):
+    default_baud = 230400
+
+    def __init__(self, port=None):
+        super().__init__(None, port)  # gbyte takes (baud, port); None means default
+
+    def read(self):
+        n = self.serial.in_waiting
+        return self.serial.read(n) if n else b''
+
+
+class UartSource(LidarSource):
+    default_port = '/dev/serial0'
+
+
+class UsbSource(LidarSource):
+    default_port = '/dev/serial/by-path/platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.1:1.0-port0'
+
 
 _FORMAT = '<BBHH' + 'HB' * POINTS_PER_PACKET + 'HHB'
 assert struct.calcsize(_FORMAT) == PACKET_SIZE

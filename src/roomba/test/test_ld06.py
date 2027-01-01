@@ -1,7 +1,6 @@
 import math
 
 from roomba.lidar import ld06
-from roomba.lidar.sources import SimulatedSource
 
 
 def _packet(start=10.0, dist=1000):
@@ -47,13 +46,12 @@ def test_parser_resyncs_after_garbage_and_split_reads():
 
 
 def test_assembler_keeps_every_point_of_a_turn():
-    sim = SimulatedSource()
     parser, asm = ld06.PacketParser(), ld06.ScanAssembler()
     scans = []
     for n in range(3 * 38):  # about three turns of packets
         start = (n * 9.6) % 360
         raw = ld06.build_packet(3600, start, start + 8.8,
-                                [(sim._distance_mm(start + i * 0.8), 200) for i in range(12)])
+                                [(2000, 200)] * 12)
         for pkt in parser.feed(raw):
             s = asm.add(pkt)
             if s:
@@ -65,14 +63,13 @@ def test_assembler_keeps_every_point_of_a_turn():
     degrees = [math.degrees(scan.angle_min + i * scan.angle_increment) for i in range(len(scan.ranges))]
     assert max(degrees) <= 360 and min(degrees) >= 0
     assert math.isclose(scan.angle_increment, math.radians(0.8), rel_tol=0.1)
-    # Angles are sorted counter-clockwise. Straight ahead is 2.0 m in the sim.
+    # Angles are sorted counter-clockwise. Every test point is 2.0 m.
     near_front = [r for i, r in enumerate(scan.ranges)
                   if abs(scan.angle_min + i * scan.angle_increment) < math.radians(2)]
     assert near_front and all(1.9 < r < 2.1 for r in near_front)
 
 
 def test_lost_packet_leaves_gap_without_shifting_angles():
-    sim = SimulatedSource()
     parser, asm = ld06.PacketParser(), ld06.ScanAssembler()
     scans = []
     for n in range(3 * 38):
@@ -80,7 +77,7 @@ def test_lost_packet_leaves_gap_without_shifting_angles():
             continue
         start = (n * 9.6) % 360
         raw = ld06.build_packet(3600, start, start + 8.8,
-                                [(sim._distance_mm(start + i * 0.8), 200) for i in range(12)])
+                                [(2000, 200)] * 12)
         for pkt in parser.feed(raw):
             s = asm.add(pkt)
             if s:

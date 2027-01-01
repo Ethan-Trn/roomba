@@ -36,7 +36,7 @@ class LidarSource(SerialSource):
     default_baud = 230400
 
     def __init__(self, port=None):
-        super().__init__(None, port)  # gbyte takes (baud, port); None means default
+        super().__init__(None, port)  
 
     def read(self):
         n = self.serial.in_waiting
@@ -48,7 +48,7 @@ class UartSource(LidarSource):
 
 
 class UsbSource(LidarSource):
-    default_port = '/dev/serial/by-path/platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.1:1.0-port0'
+    default_port = '/dev/serial/by-path/platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3:1.0-port0'
 
 
 _FORMAT = '<BBHH' + 'HB' * POINTS_PER_PACKET + 'HHB'

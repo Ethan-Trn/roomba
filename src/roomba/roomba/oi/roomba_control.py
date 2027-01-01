@@ -1,7 +1,8 @@
 """Roomba 600 Open Interface. Call a method; the serial bytes are handled here."""
 import struct
 import time
-import serial
+
+from roomba.serial.gbyte import SerialSource
 
 STRAIGHT = 32768   # drive() radius: straight
 TURN_CW = -1       # drive() radius: spin clockwise
@@ -27,48 +28,42 @@ def _clamp(x, lo, hi):
     return max(lo, min(hi, int(x)))
 
 
-class Roomba:
-    def __init__(self, port='/dev/ttyUSB0', baud=115200, serial_port=None):
-        self.port, self.baud = port, baud
-        self.s = serial_port   # pass a fake in tests
+class Roomba(SerialSource):
+    default_port = '/dev/ttyUSB0'
+    default_baud = 115200
+    timeout = 0.2
+
+    def __init__(self, port=None, baud=None, serial_port=None):
+        super().__init__(baud, port)  # gbyte takes (baud, port); None means default
+        self.serial = serial_port   # pass a fake in tests
 
     
-    #connection
+    #connection (close and "with" come from SerialSource)
     def open(self, wait=True):
-        if self.s is None:
-            
-            self.s = serial.Serial(self.port, self.baud, timeout=0.2)
+        if self.serial is None:
+            super().open()
         if wait:
             self.wait_for_roomba()
         else:
             self.start()
 
-    def close(self):
-        if self.s is not None:
-            self.s.close()
-            self.s = None
-
-    def __enter__(self):
-        self.open()
-        return self
-
-    def __exit__(self, *exc):
-        self.close()
+    def read(self, size=1):
+        return self.serial.read(size)
 
     def _send(self, *data):
         buf = bytearray()
         for d in data:
             buf += d if isinstance(d, (bytes, bytearray)) else bytes([d & 0xFF])
-        self.s.write(bytes(buf))
+        self.serial.write(bytes(buf))
 
     def wait_for_roomba(self):
         print("Waiting for Roomba... press Clean")
         while True:
-            self.s.write(bytes([128]))        # START
+            self.serial.write(bytes([128]))        # START
             time.sleep(0.1)
-            self.s.reset_input_buffer()
-            self.s.write(bytes([142, 7]))     # ask for sensor packet 7
-            if self.s.read(1):                # any reply = it's awake and listening
+            self.serial.reset_input_buffer()
+            self.serial.write(bytes([142, 7]))     # ask for sensor packet 7
+            if self.read(1):                # any reply = it's awake and listening
                 print("Roomba is awake")
                 return
             time.sleep(0.2)
@@ -166,9 +161,9 @@ class Roomba:
     def sensor(self, name):
         """e.g. r.sensor('voltage') -> int. See SENSORS for names."""
         pid, size, signed = SENSORS[name]
-        self.s.reset_input_buffer()
+        self.serial.reset_input_buffer()
         self._send(142, pid)
-        data = self.s.read(size)
+        data = self.read(size)
         if len(data) != size:
             raise TimeoutError(f'no reply for {name}')
         return int.from_bytes(data, 'big', signed=signed)

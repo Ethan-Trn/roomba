@@ -19,10 +19,10 @@ def move(r, distance, unit='mm'):
 def main():
     with Roomba() as r:   # waits until you press Clean
         r.safe()
-        move(r, 500)
-        move(r, -500)
-        move(r, 12, 'inch')
-        move(r, -12, 'inch')
+        try:
+            move(r, 12, 'inch')
+        finally:
+            r.stop_moving()
 
 
 if __name__ == '__main__':

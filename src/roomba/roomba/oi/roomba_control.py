@@ -8,6 +8,9 @@ STRAIGHT = 32768   # drive() radius: straight
 TURN_CW = -1       # drive() radius: spin clockwise
 TURN_CCW = 1       # drive() radius: spin counter-clockwise
 
+MM_PER_INCH = 25.4
+MM_PER_COUNT = 3.141592653589793 * 72.0 / 508.8   # 72 mm wheel, 508.8 counts/rev
+
 # name -> (packet id, bytes, signed)
 SENSORS = {
     'bumps_wheeldrops': (7, 1, False), 'wall': (8, 1, False),
@@ -130,6 +133,30 @@ class Roomba(SerialSource):
 
     def stop_moving(self):
         self.drive_direct(0, 0)
+
+    def forward(self, distance, unit='mm', speed=200):
+        """Drive straight for distance ('mm' or 'inch'), then stop; negative
+        goes backward. speed mm/s. Returns the mm travelled (negative if
+        backward). Needs safe() or full() first."""
+        target = distance * {'mm': 1, 'inch': MM_PER_INCH}[unit]
+        speed = _clamp(abs(speed), 20, 500)
+        velocity = speed if target >= 0 else -speed
+        last = self.encoders()
+        counts = [0, 0]
+        travelled = 0.0
+        deadline = time.monotonic() + 2 * abs(target) / speed + 2   # if stuck
+        try:
+            self.drive_direct(velocity, velocity)
+            while abs(travelled) < abs(target) and time.monotonic() < deadline:
+                time.sleep(0.02)
+                now = self.encoders()
+                for i in range(2):   # encoders wrap at 65536
+                    counts[i] += (now[i] - last[i] + 32768) % 65536 - 32768
+                last = now
+                travelled = sum(counts) / 2 * MM_PER_COUNT
+        finally:
+            self.stop_moving()
+        return travelled
 
     #motors / lights / sound
     def motors(self, main_brush=False, vacuum=False, side_brush=False):

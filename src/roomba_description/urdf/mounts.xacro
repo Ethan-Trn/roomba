@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!-- The printed case with the Pi inside, and the power bank in its tray -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <link name="case_link">
+    <visual>
+      <origin xyz="0 0 ${case_height/2}"/>
+      <geometry><box size="${case_length} ${case_width} ${case_height}"/></geometry>
+      <material name="white"/>
+    </visual>
+    <!-- Webcam mount and LiDAR posts, for looks only -->
+    <visual>
+      <origin xyz="-0.001 0.030 0.042"/>
+      <geometry><box size="0.058 0.050 0.010"/></geometry>
+      <material name="white"/>
+    </visual>
+    <visual>
+      <origin xyz="${lidar_x - case_x} ${-case_y} ${case_height + 0.015}"/>
+      <geometry><box size="0.0382 0.0382 0.030"/></geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${case_height/2}"/>
+      <geometry><box size="${case_length} ${case_width} ${case_height}"/></geometry>
+    </collision>
+    <xacro:box_inertia mass="${case_mass}" length="${case_length}" width="${case_width}"
+                       height="${case_height}" z="${case_height/2}"/>
+  </link>
+  <joint name="case_joint" type="fixed">
+    <parent link="deck_link"/>
+    <child link="case_link"/>
+    <origin xyz="${case_x} ${case_y} ${case_z}"/>
+  </joint>
+
+  <xacro:property name="tray_length" value="${battery_length + 2*tray_border}"/>
+  <xacro:property name="tray_width" value="${battery_width + 2*tray_border}"/>
+  <xacro:property name="battery_total_height" value="${tray_height + battery_height}"/>
+
+  <link name="battery_link">
+    <visual>
+      <origin xyz="0 0 ${tray_height + battery_height/2}"/>
+      <geometry><box size="${battery_length} ${battery_width} ${battery_height}"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 ${tray_height/2}"/>
+      <geometry><box size="${tray_length} ${tray_width} ${tray_height}"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${battery_total_height/2}"/>
+      <geometry><box size="${tray_length} ${tray_width} ${battery_total_height}"/></geometry>
+    </collision>
+    <xacro:box_inertia mass="${battery_mass}" length="${battery_length}" width="${battery_width}"
+                       height="${battery_total_height}" z="${battery_total_height/2}"/>
+  </link>
+  <joint name="battery_joint" type="fixed">
+    <parent link="deck_link"/>
+    <child link="battery_link"/>
+    <origin xyz="${battery_x} 0 ${battery_z}"/>
+  </joint>
+
+</robot>

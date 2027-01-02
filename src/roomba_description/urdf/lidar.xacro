@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!-- LD06: its shape and where it sits. The simulated sensor is not here, see gazebo.xacro -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Heights here are measured from the laser, which is zero -->
+  <xacro:property name="lidar_mid_z" value="${lidar_beam_drop - lidar_height/2}"/>
+  <xacro:property name="lidar_box_height" value="${lidar_height - lidar_cap_height}"/>
+
+  <!-- Named base_laser to match the LD06's ROS 2 driver -->
+  <link name="base_laser">
+    <visual>
+      <origin xyz="0 0 ${lidar_beam_drop - lidar_cap_height - lidar_box_height/2}"/>
+      <geometry><box size="${lidar_size} ${lidar_size} ${lidar_box_height}"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 ${lidar_beam_drop - lidar_cap_height/2}"/>
+      <geometry><cylinder radius="${lidar_cap_radius}" length="${lidar_cap_height}"/></geometry>
+      <material name="dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${lidar_mid_z}"/>
+      <geometry><box size="${lidar_size} ${lidar_size} ${lidar_height}"/></geometry>
+    </collision>
+    <xacro:box_inertia mass="${lidar_mass}" length="${lidar_size}" width="${lidar_size}"
+                       height="${lidar_height}" z="${lidar_mid_z}"/>
+  </link>
+  <joint name="laser_joint" type="fixed">
+    <parent link="deck_link"/>
+    <child link="base_laser"/>
+    <origin xyz="${lidar_x} 0 ${lidar_z}" rpy="0 0 ${lidar_yaw}"/>
+  </joint>
+
+</robot>

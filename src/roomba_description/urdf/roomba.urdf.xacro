@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- Main file. It only pulls the others together. Axes: x forward, y left, z up -->
+<robot name="roomba_butler" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- These two come first because the others use them -->
+  <xacro:include filename="properties.xacro"/>
+  <xacro:include filename="macros.xacro"/>
+
+  <xacro:include filename="base.xacro"/>
+  <xacro:include filename="mounts.xacro"/>
+  <xacro:include filename="lidar.xacro"/>
+  <xacro:include filename="camera.xacro"/>
+
+  <xacro:include filename="gazebo.xacro"/>
+
+</robot>

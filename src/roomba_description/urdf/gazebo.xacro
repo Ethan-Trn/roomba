@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- Things only Gazebo uses. The real robot ignores all of this -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Grip: the wheels hold the floor, the caster slides -->
+  <gazebo reference="left_wheel_link"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="right_wheel_link"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="front_caster_link"><mu1>0.01</mu1><mu2>0.01</mu2></gazebo>
+
+  <gazebo>
+    <!-- Driving: listens on /cmd_vel, publishes /odom and /tf -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_separation}</wheel_separation>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <!-- 0.5 m/s is the Roomba's top speed -->
+      <max_linear_velocity>0.5</max_linear_velocity>
+      <min_linear_velocity>-0.5</min_linear_velocity>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <min_linear_acceleration>-1.0</min_linear_acceleration>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+
+    <!-- Publishes how far each wheel has turned -->
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+  <!-- TODO (Ethan): simulated LD06, attached to base_laser -->
+
+  <!-- TODO (Ethan): simulated C270, attached to camera_link -->
+
+</robot>

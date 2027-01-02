@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!--
+  Inertia = how hard something is to spin. Gazebo needs it for each part.
+  Give these a mass and a size, and they work it out.
+  x y z say where the part's balance point is, measured from its link.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="box_inertia" params="mass length width height x:=0 y:=0 z:=0">
+    <inertial>
+      <origin xyz="${x} ${y} ${z}"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass/12 * (width**2 + height**2)}" ixy="0" ixz="0"
+               iyy="${mass/12 * (length**2 + height**2)}" iyz="0"
+               izz="${mass/12 * (length**2 + width**2)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- A cylinder standing up, like the Roomba's body -->
+  <xacro:macro name="cylinder_inertia" params="mass radius height x:=0 y:=0 z:=0">
+    <inertial>
+      <origin xyz="${x} ${y} ${z}"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass/12 * (3*radius**2 + height**2)}" ixy="0" ixz="0"
+               iyy="${mass/12 * (3*radius**2 + height**2)}" iyz="0"
+               izz="${mass/2 * radius**2}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- A cylinder on its side that spins about y -->
+  <xacro:macro name="wheel_inertia" params="mass radius width">
+    <inertial>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass/12 * (3*radius**2 + width**2)}" ixy="0" ixz="0"
+               iyy="${mass/2 * radius**2}" iyz="0"
+               izz="${mass/12 * (3*radius**2 + width**2)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="sphere_inertia" params="mass radius">
+    <inertial>
+      <mass value="${mass}"/>
+      <inertia ixx="${2/5 * mass * radius**2}" ixy="0" ixz="0"
+               iyy="${2/5 * mass * radius**2}" iyz="0"
+               izz="${2/5 * mass * radius**2}"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>

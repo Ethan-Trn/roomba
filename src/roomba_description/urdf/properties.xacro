@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<!--
+  Every number lives here. Units: meters, kilograms, radians.
+
+  CAD     = from the 3D Builds case design
+  CREATE2 = from the open source iRobot Create 2 model
+  GUESS   = not measured yet
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Body -->
+  <xacro:property name="deck_height"      value="0.080"/>   <!-- GUESS: floor to flat deck. MEASURE THIS -->
+  <xacro:property name="ground_clearance" value="0.017"/>   <!-- CREATE2 -->
+  <xacro:property name="body_radius"      value="0.172"/>   <!-- CAD -->
+  <xacro:property name="body_mass"        value="3.5"/>     <!-- CAD: 3.8 total, minus the wheels -->
+  <xacro:property name="body_com_x"       value="0.02"/>    <!-- GUESS: balance point ahead of the axle -->
+  <xacro:property name="body_com_z"       value="0.005"/>   <!-- GUESS: balance point above the axle -->
+
+  <!-- Wheels -->
+  <xacro:property name="wheel_radius"     value="0.036"/>   <!-- CREATE2 -->
+  <xacro:property name="wheel_width"      value="0.024"/>   <!-- CREATE2 -->
+  <xacro:property name="wheel_separation" value="0.235"/>   <!-- CREATE2 -->
+  <xacro:property name="wheel_mass"       value="0.15"/>    <!-- GUESS -->
+
+  <!-- Front caster -->
+  <xacro:property name="caster_radius"    value="0.018"/>   <!-- CREATE2 -->
+  <xacro:property name="caster_x"         value="0.13"/>    <!-- CREATE2 -->
+  <xacro:property name="caster_mass"      value="0.02"/>    <!-- GUESS -->
+
+  <!-- Everything below is measured from the center of the deck -->
+
+  <!-- Printed case with the Pi inside -->
+  <xacro:property name="case_x"           value="0.1099"/>  <!-- CAD -->
+  <xacro:property name="case_y"           value="0.0197"/>  <!-- CAD: left of center, to clear the serial port -->
+  <xacro:property name="case_z"           value="0.014"/>   <!-- CAD: gap between deck and case -->
+  <xacro:property name="case_length"      value="0.0634"/>  <!-- CAD -->
+  <xacro:property name="case_width"       value="0.1064"/>  <!-- CAD -->
+  <xacro:property name="case_height"      value="0.037"/>   <!-- CAD: with the lid -->
+  <xacro:property name="case_mass"        value="0.25"/>    <!-- GUESS -->
+
+  <!-- Power bank in its tray -->
+  <xacro:property name="battery_x"        value="-0.1042"/> <!-- CAD -->
+  <xacro:property name="battery_z"        value="0.003"/>   <!-- CAD: the tray's spacers -->
+  <xacro:property name="battery_length"   value="0.0668"/>  <!-- CAD -->
+  <xacro:property name="battery_width"    value="0.1443"/>  <!-- CAD -->
+  <xacro:property name="battery_height"   value="0.018"/>   <!-- CAD -->
+  <xacro:property name="tray_border"      value="0.0055"/>  <!-- CAD -->
+  <xacro:property name="tray_height"      value="0.006"/>   <!-- CAD -->
+  <xacro:property name="battery_mass"     value="0.35"/>    <!-- CAD 290 g bank, plus a GUESS of 60 g for the tray -->
+
+  <!-- LD06. Its frame is at the laser, not at the bottom of the housing -->
+  <xacro:property name="lidar_x"          value="0.1032"/>  <!-- CAD -->
+  <xacro:property name="lidar_z"          value="0.1067"/>  <!-- CAD -->
+  <xacro:property name="lidar_yaw"        value="0"/>       <!-- Change this if you had to turn it to fit the pegs -->
+  <xacro:property name="lidar_size"       value="0.0386"/>  <!-- datasheet -->
+  <xacro:property name="lidar_height"     value="0.0335"/>  <!-- datasheet -->
+  <xacro:property name="lidar_cap_height" value="0.0128"/>  <!-- datasheet -->
+  <xacro:property name="lidar_cap_radius" value="0.01765"/> <!-- datasheet -->
+  <xacro:property name="lidar_beam_drop"  value="0.0078"/>  <!-- datasheet: laser below the top -->
+  <xacro:property name="lidar_mass"       value="0.042"/>   <!-- datasheet -->
+
+  <!-- C270. Its frame is at the lens -->
+  <xacro:property name="camera_x"         value="0.1533"/>  <!-- CAD -->
+  <xacro:property name="camera_y"         value="0.026"/>   <!-- CAD -->
+  <xacro:property name="camera_z"         value="0.0801"/>  <!-- CAD -->
+  <xacro:property name="camera_tilt_up"   value="${radians(6)}"/> <!-- CAD -->
+  <xacro:property name="camera_depth"     value="0.020"/>   <!-- CAD, scaled from a photo -->
+  <xacro:property name="camera_width"     value="0.0729"/>  <!-- published -->
+  <xacro:property name="camera_height"    value="0.0319"/>  <!-- published -->
+  <xacro:property name="lens_offset"      value="0.022"/>   <!-- CAD: the lens is right of the webcam's middle -->
+  <xacro:property name="camera_mass"      value="0.075"/>   <!-- CAD -->
+
+  <!-- Colors -->
+  <material name="black"><color rgba="0.15 0.15 0.16 1"/></material>
+  <material name="dark"><color rgba="0.08 0.08 0.10 1"/></material>
+  <material name="gray"><color rgba="0.30 0.30 0.30 1"/></material>
+  <material name="white"><color rgba="0.89 0.88 0.86 1"/></material>
+  <material name="orange"><color rgba="0.85 0.45 0.24 1"/></material>
+
+</robot>

@@ -119,8 +119,10 @@ Terminal 2, open RViz on the same domain as the node (67):
 
 ```bash
 source /opt/ros/lyrical/setup.bash
-ROS_DOMAIN_ID=67 rviz2
+QT_QPA_PLATFORM=xcb ROS_DOMAIN_ID=67 rviz2
 ```
+
+`QT_QPA_PLATFORM=xcb` runs RViz through X11. Use it on Wayland if the 3D view flashes black.
 
 In the RViz window:
 
